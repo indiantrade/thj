@@ -2,25 +2,74 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Stock Advisor Group – Stock Market Education</title>
-<meta name="description" content="Stock market education and learning community on Telegram. Educational content only.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 POINT TRADER – Stock Market Learning Community</title>
+<meta name="description" content="3 POINT TRADER is a free stock market education community on Telegram. Learn chart reading, market basics and risk management.">
 <style>
+:root{
+  --paper:#F2F5F1; --ink:#13233A; --muted:#51607A; --line:#D5DDD6;
+  --teal:#0E7C70; --teal-d:#0A5E55; --amber:#F0A63A; --card:#FFFFFF;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{font-family:Roboto,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#050b2e 0%,#0a2a63 55%,#0b4f95 100%);background-attachment:fixed;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
-.card{width:100%;max-width:395px;background:#06122b;border-radius:30px;padding:30px 20px 22px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.45)}
-.avatar{width:114px;height:114px;border-radius:50%;border:4px solid #00d9ff;object-fit:cover;display:block;margin:0 auto 18px}
-h1{font-size:clamp(20px,6.2vw,26px);font-weight:800;line-height:1.2;margin-bottom:20px}
-.btn{display:block;width:100%;padding:15px 10px;border-radius:999px;background:linear-gradient(90deg,#00e1ff,#00f5a0);color:#000;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-ul{list-style:none;margin:20px 0;display:grid;gap:11px}
-li{font-size:clamp(14px,4.2vw,17px);color:#d8dde8;line-height:1.35}
-#redir{margin:12px 0 8px;font-size:12px;color:#9fb3d1;min-height:20px}
-.disc{font-size:11px;color:#7d889c;line-height:1.5}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:14px 0;background:rgba(242,245,241,.94);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;background:#fff}
+
+.hero{padding:34px 0 28px;text-align:left}
+.hero .logo{width:92px;height:92px;border-radius:20px;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(19,35,58,.18);background:#fff}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.1;margin:18px 0 12px;font-weight:800}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:34em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:17px;
+  padding:15px 26px;border-radius:12px;margin-top:22px;min-height:52px;
+  box-shadow:0 4px 0 var(--teal-d);transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--teal-d)}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:#fff;flex:none}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.chart{margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.chart svg{display:block;width:100%;height:auto}
+.chart figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+
+section{padding:30px 0}
+h2{font-size:25px;line-height:1.25;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:18px}
+.points{display:grid;gap:14px}
+.point{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:12px;padding:16px 18px}
+.point:nth-child(2){border-left-color:var(--amber)}
+.point:nth-child(3){border-left-color:var(--ink)}
+.point h3{font-size:18px;margin-bottom:4px}
+.point p{color:var(--muted);font-size:15px}
+
+.list{list-style:none;display:grid;gap:10px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 44px;position:relative;font-size:15px}
+.list li::before{content:"";position:absolute;left:15px;top:17px;width:14px;height:8px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+
+.cta{background:var(--ink);color:#fff;border-radius:18px;padding:26px 20px;text-align:center;margin:10px 0 30px}
+.cta h2{color:#fff}
+.cta p{color:#C3CCDA;max-width:30em;margin:0 auto}
+.cta .btn{background:var(--amber);color:var(--ink);box-shadow:0 4px 0 #B9791A}
+.cta .btn svg{fill:var(--ink)}
+.cta .btn:hover{box-shadow:0 2px 0 #B9791A}
+
+.disclaimer{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:13.5px;color:var(--muted)}
+.disclaimer h3{color:var(--ink);font-size:15px;margin-bottom:6px}
+.disclaimer p+p{margin-top:8px}
+footer{padding:22px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
+
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -31,26 +80,102 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1172480435433491');
+fbq('init', '1037998405238106');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1172480435433491&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<main class="card">
-  <img class="avatar" src="https://iili.io/oq0wQJn.jpg" alt="Stock Advisor Group">
-  <h1>𝑺𝑻𝑶𝑪𝑲 𝑨𝑫𝑽𝑰𝑺𝑶𝑹 𝑮𝑹𝑶𝑼𝑷 ™</h1>
-  <a class="btn" href="https://t.me/+OqScNwZKKJFhMzk1" target="_blank" rel="noopener">Join Telegram</a>
-  <ul>
-    <li>📊 Stock Market Education</li>
-    <li>📚 Learn Nifty, BankNifty &amp; Sensex Basics</li>
-    <li>🎓 Beginner-Friendly Learning</li>
-  </ul>
-  <a class="btn" href="https://t.me/+OqScNwZKKJFhMzk1" target="_blank" rel="noopener">Join Telegram</a>
-    <p class="disc">Disclaimer: This page is for educational purposes only and is not investment advice. We are not SEBI registered. Market investments are subject to risk; no profit or return is guaranteed.</p>
+<!-- Meta Pixel noscript -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1037998405238106&ev=PageView&noscript=1"
+/></noscript>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="https://i.ibb.co/WNJgwLtd/Df-Mcz-U-i-NFMs-Wy1-Vm-R6-V10-Fi-XTPUQ-ZP43-BYpeb-o8w-XYnqk-Pa7-G8te-Af-OYJ4-IR6hqhs-ECnue-Lq54ji-Cfic-Xs.jpg" alt="3 POINT TRADER logo">
+      <span>3 POINT TRADER</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <img class="logo" src="https://i.ibb.co/WNJgwLtd/Df-Mcz-U-i-NFMs-Wy1-Vm-R6-V10-Fi-XTPUQ-ZP43-BYpeb-o8w-XYnqk-Pa7-G8te-Af-OYJ4-IR6hqhs-ECnue-Lq54ji-Cfic-Xs.jpg" alt="3 POINT TRADER">
+      <h1>Learn the stock market in three clear steps</h1>
+      <p class="lead">3 POINT TRADER is a free education community on Telegram. Understand how the market works, how to read charts, and how to manage risk, in simple language.</p>
+      <a class="btn" href="https://t.me/+Pb0Az_ptwAVjMTM1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.400 3.100c.9-.3 1.700.2 1.500 1.200z"/></svg>
+        Join Telegram Channel
+      </a>
+      <p class="note">Free to join. For education only.</p>
+
+      <figure class="chart">
+        <svg viewBox="0 0 320 130" role="img" aria-label="Simple illustration of a price chart with three marked points">
+          <polyline fill="none" stroke="#13233A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="10,105 55,80 95,92 150,48 195,66 250,28 310,40"/>
+          <circle cx="55" cy="80" r="7" fill="#0E7C70"/>
+          <circle cx="150" cy="48" r="7" fill="#F0A63A"/>
+          <circle cx="250" cy="28" r="7" fill="#13233A"/>
+          <text x="55" y="105" font-size="11" text-anchor="middle" fill="#51607A">Point 1</text>
+          <text x="150" y="72" font-size="11" text-anchor="middle" fill="#51607A">Point 2</text>
+          <text x="250" y="52" font-size="11" text-anchor="middle" fill="#51607A">Point 3</text>
+        </svg>
+        <figcaption>Illustration only. It does not show real prices or results.</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <h2>What you will learn</h2>
+      <p class="sub">Three focus areas that make up our learning approach.</p>
+      <div class="points">
+        <div class="point">
+          <h3>Market basics</h3>
+          <p>How the share market works, key terms, and how to start with the right knowledge.</p>
+        </div>
+        <div class="point">
+          <h3>Chart reading</h3>
+          <p>Understand candles, trends, support and resistance with easy examples.</p>
+        </div>
+        <div class="point">
+          <h3>Risk management</h3>
+          <p>Learn position sizing and discipline so you can think before you act.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What you get inside the channel</h2>
+      <ul class="list">
+        <li>Beginner-friendly lessons and explainers</li>
+        <li>Chart pattern examples for study</li>
+        <li>Market concepts explained in simple words</li>
+        <li>Learning resources and discussion for students</li>
+      </ul>
+    </section>
+
+    <div class="cta">
+      <h2>Start learning today</h2>
+      <p>Join the community and build your market knowledge step by step.</p>
+      <a class="btn" href="https://t.me/+Pb0Az_ptwAVjMTM1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.400 3.100c.9-.3 1.700.2 1.500 1.200z"/></svg>
+        Join Telegram Channel
+      </a>
+    </div>
+
+    <div class="disclaimer">
+      <h3>Disclaimer</h3>
+      <p>3 POINT TRADER shares educational content only. Nothing on this page or in the channel is investment advice, a recommendation, or an offer to buy or sell any security.</p>
+      <p>Investments in the securities market are subject to market risks. Past performance does not guarantee future results. No profit or return is promised or guaranteed. Please read all related documents carefully and consult a SEBI-registered advisor before making any financial decision.</p>
+      <p>We are not affiliated with Meta, Facebook, Instagram or Telegram. Telegram is a trademark of its respective owner.</p>
+    </div>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">&copy; 2026 3 POINT TRADER. All rights reserved.</div>
+</footer>
+
 </body>
 </html>
